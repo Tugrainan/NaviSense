@@ -1,0 +1,30 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# Local configuration
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+# Models and datasets
+models/*
+!models/README.md
+data/*
+!data/README.md
+videos/*
+!videos/README.md
+*.zip
+*.onnx
+*.pt
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.wav
+# OS
+.DS_Store
+Thumbs.db
