@@ -12,20 +12,30 @@ Yapay zekâ dersi kapsamında geliştirilen ekip projesinin sunumu 3 Aralık 202
 Tuğra İnan proje koordinasyonunu üstlendi ve ilk prototipi yapay zekâ araçlarından destek alarak geliştirdi.
 Ardından ekip arkadaşıyla dönüşümlü üç hata ayıklama turunda uygulamayı kararlı hale getirmeye yönelik çalıştı.
 
-## Bu GitHub paketinde bulunanlar
-Kaynak kod ve bağımlılık listesi dahildir. Model ağırlıkları, örnek videolar ve COCO veri kümesi dahil değildir.
-Uygulama kodu teslim sürümünden değiştirilmeden alınmıştır. Kurulum bu paket üzerinde yeniden denenmemiştir.
-`requirements.txt` teslim sürümündeki sabit sürümleri korur.
+## Bu GitHub deposunda bulunanlar
+Teslim arşivindeki uygulama kodu ve `requirements.txt` aynen korunmuştur. Eklenen
+`scripts/prepare_assets.py` yalnızca gerekli model dosyalarını yerel klasöre hazırlar.
+Model ağırlıkları, örnek videolar ve COCO veri kümesi GitHub deposuna dahil değildir.
+Kaynak dosyalarının sözdizimi ve teslim arşiviyle eşitliği kontrol edildi; tüm bağımlılıklarla
+baştan kurup uygulamayı çalıştırma testi yapılmadı. Bu nedenle kurulumun her Windows
+bilgisayarında sorunsuz işleyeceği henüz doğrulanmış değildir.
 
 ## Model ve video dosyalarını hazırlama
-Kurulumdan sonra aşağıdaki dosyaları `models/` klasörüne koyun:
+Kurulumdan sonra aşağıdaki dosyalar `models/` klasöründe bulunmalıdır:
 - `yolov8n.pt`: [Ultralytics YOLOv8 model sayfası](https://docs.ultralytics.com/models/yolov8/).
 - `tr_TR-dfki-medium.onnx` ve `tr_TR-dfki-medium.onnx.json`:
   [Piper Türkçe model dosyaları](https://huggingface.co/rhasspy/piper-voices/tree/main/tr/tr_TR/dfki/medium).
 
-Mevcut teslim arşivindeki aynı dosyaları bu klasöre kopyalayabilirsiniz.
-Model dosyalarını yükledikten sonra uygulamada **Başka video seç** ile yerel bir video seçin.
-Varsayılan gündüz/gece seçenekleri için dosyaları `videos/gunduz.mp4` ve `videos/gece.mp4` olarak yerleştirin.
+Kurulum aracıyla resmî kaynaklardan yalnızca modelleri indirebilirsiniz:
+`python scripts/prepare_assets.py --download-models`.
+Orijinal teslim ZIP dosyasına sahipseniz oradaki model dosyalarını yerel projeye kopyalamak için
+`python scripts/prepare_assets.py --from-zip "C:\Yol\NaviSense_Teslim.zip"` komutunu,
+videoları da yerel klasöre çıkarmak için buna `--include-videos` seçeneğini ekleyin.
+Ardından `python scripts/prepare_assets.py` ile üç gerekli dosyanın varlığını kontrol edin.
+
+Modeller hazırlandıktan sonra uygulamada **Başka video seç** ile bilgisayarınızdaki bir videoyu açın.
+Varsayılan gündüz/gece seçenekleri ancak `videos/gunduz.mp4` ve `videos/gece.mp4`
+dosyaları yerel olarak varsa çalışır. Ses ve tespit modelleri olmadan demo çalışmaz.
 COCO veri kümesi demoyu çalıştırmak için gerekli değildir.
 
 ## Kurulum
@@ -34,14 +44,16 @@ COCO veri kümesi demoyu çalıştırmak için gerekli değildir.
 
 1. Python 3.13 (64 bit, Tcl/Tk seçeneği açık) kurun.
 2. `NaviSense` klasörünü VS Code ile açın (`File > Open Folder`).
-3. VS Code terminalinde (`Terminal > New Terminal`) şu iki komutu çalıştırın:
+3. VS Code terminalinde (`Terminal > New Terminal`) şu komutları çalıştırın:
 
    ```
    python -m venv .venv
    .venv\Scripts\python.exe -m pip install -r requirements.txt
+   .venv\Scripts\python.exe scripts\prepare_assets.py --download-models
    ```
 
-4. Sağ alttan Python yorumlayıcısı olarak `.venv` ortamını seçin.
+4. Sağ alttan Python yorumlayıcısı olarak `.venv` ortamını seçin. Orijinal teslim ZIP
+   dosyanız varsa yukarıdaki indirme komutu yerine `--from-zip` seçeneğini kullanabilirsiniz.
 
 Uygulama yalnızca Windows'ta çalışır.
 
